@@ -60,17 +60,17 @@ Everything was designed in KiCad. As I couldn't check my work gradually, I ran s
 
 | Part | Qty | Source | Unit | Total |
 |---|---|---|---|---|
-| [CREATALL RP2040-Zero](https://www.gme.cz/v/1518920/creatall-rp2040-zero-vyvojovy-modul-dual-core-cortex-m0-2-mb-flash) | 1 | GM Electronic | $5.50 | $5.50 |
-| [LM386N-1 amplifier](https://www.gme.cz/v/1487657/texas-instruments-lm386n-1-nopb-zesilovac) | 1 | GM Electronic | $1.40 | $1.40 |
-| [DIL08PZ Socket](https://www.gme.cz/v/1501853/kls-dil08pz-patice) | 1 | GM Electronic | $0.40 | $0.40 |
-| [Speaker (PSR-29N08S)](https://www.gme.cz/v/1498665/hitpoint-psr-29n08s-yhq-reproduktor) | 1 | GM Electronic | $0.85 | $0.85 |
-| [Potentiometer (PC1621NBK010)](https://www.gme.cz/v/1494558/pc1621nbk010-potenciometr) | 2 | GM Electronic | $1.00 | $2.00 |
-| [KN32 knob](https://www.gme.cz/v/1500373/kn32-knoflik-plastovy-prumer-266mm-osa-6mm-cerny) | 2 | GM Electronic | $0.70 | $1.40 |
-| [ST-214C 3.5mm jack](https://www.gme.cz/v/1501907/st-214c-jack-35-stereo) | 1 | GM Electronic | $0.55 | $0.55 |
+| [CREATALL RP2040-Zero](https://www.gme.cz/v/1518920/creatall-rp2040-zero-vyvojovy-modul-dual-core-cortex-m0-2-mb-flash) | 1 | GM Electronic | $5.30 | $5.30 |
+| [LM386N-1 amplifier](https://www.gme.cz/v/1487657/texas-instruments-lm386n-1-nopb-zesilovac) | 1 | GM Electronic | $1.39 | $1.39 |
+| [DIL08PZ Socket](https://www.gme.cz/v/1501853/kls-dil08pz-patice) | 1 | GM Electronic | $0.41 | $0.41 |
+| [Speaker (PSR-29N08S)](https://www.gme.cz/v/1498665/hitpoint-psr-29n08s-yhq-reproduktor) | 1 | GM Electronic | $0.81 | $0.81 |
+| [Potentiometer (PC1621NBK010)](https://www.gme.cz/v/1494558/pc1621nbk010-potenciometr) | 2 | GM Electronic | $0.98 | $1.96 |
+| [KN32 knob](https://www.gme.cz/v/1500373/kn32-knoflik-plastovy-prumer-266mm-osa-6mm-cerny) | 2 | GM Electronic | $0.67 | $1.34 |
+| [ST-214N(NB) 3.5mm jack](https://www.gme.cz/v/1501906/st-214nnb-jack-35-stereo) | 1 | GM Electronic | $0.54 | $0.54 |
 | [TS6601 button](https://www.gme.cz/v/1497943/kls-ts6601-43-180-mikrospinac) | 2 | GM Electronic | $0.11 | $0.22 |
-| [S140C 1x40 pin header](https://www.gme.cz/v/1514383/s140c-bila-kolikova-lista-1x40pin-roztec-254mm) | 1 | GM Electronic | $0.40 | $0.40 |
+| [S140C 1x40 pin header](https://www.gme.cz/v/1514383/s140c-bila-kolikova-lista-1x40pin-roztec-254mm) | 1 | GM Electronic | $0.41 | $0.41 |
 | [2 layer 100x100 mm PCB (5 pieces)](https://jlcpcb.com/) | 1 | JLCPCB | $4.00 | $4.00 |
-| [Black heat-shrink tubing CHS21-6.4](https://www.gme.cz/v/1519087/c-tie-chs21-64-smrstovaci-buzirka) | 1 | GM Electronic | $0.55 | $0.55 |
+| [Black heat-shrink tubing CHS21-6.4](https://www.gme.cz/v/1519087/c-tie-chs21-64-smrstovaci-buzirka) | 1 | GM Electronic | $0.54 | $0.54 |
 | [Resistor 1 kiloohm 1% 0207](https://www.gme.cz/v/1486228/gym-cym-rm-1k-06w-1-0207-metalizovany-rezistor) | 23 | GM Electronic | $0.09 | $2.07 |
 | [Resistor 1 Megaohm 1% 0207](https://www.gme.cz/v/1486816/gym-cym-rm-1m-06w-1-0207-metalizovany-rezistor) | 10 | GM Electronic | $0.09 | $0.90 |
 | [Resistor 100 kiloohm 1% 0207](https://www.gme.cz/v/1494147/gym-cym-rm-100k-06w-1-0207-metalizovany-rezistor) | 10 | GM Electronic | $0.09 | $0.90 |
@@ -78,16 +78,16 @@ Everything was designed in KiCad. As I couldn't check my work gradually, I ran s
 | [Resistor 330 ohm 1% 0207](https://www.gme.cz/v/1494116/gym-cym-rm-330r-06w-1-0207-metalizovany-rezistor) | 10 | GM Electronic | $0.09 | $0.90 |
 | [Capacitor 220 microFarad 25V](https://www.gme.cz/v/1484171/jamicon-ce-220u-25vit-jam-tl-8x115-rm35-bulk-elektrolyticky-kondenzator) | 5 | GM Electronic | $0.04 | $0.20 |
 | [Capacitor 10 microFarad 16V](https://www.gme.cz/v/1486104/hitano-ce-10u-16vit-hit-exr-5x11-rm2-bulk-elektrolyticky-kondenzator) | 6 | GM Electronic | $0.13 | $0.78 |
-| [Capacitor 100 nanofarad](https://www.gme.cz/v/1489676/hitano-ck-100n-50v-x7r-rm508-10-keramicky-kondenzator) | 3 | GM Electronic | $0.25 | $0.75 |
-| [Capacitor 10 nanofarad](https://www.gme.cz/v/1489673/hitano-ck-10n-50v-x7r-rm508-10-keramicky-kondenzator) | 5 | GM Electronic | $0.16 | $0.80 |
+| [Capacitor 100 nanofarad](https://www.gme.cz/v/1489676/hitano-ck-100n-50v-x7r-rm508-10-keramicky-kondenzator) | 3 | GM Electronic | $0.24 | $0.72 |
+| [Capacitor 10 nanofarad 100V](https://www.gme.cz/v/1489674/hitano-ck-10n-100v-x7r-rm508-10-keramicky-kondenzator) | 5 | GM Electronic | $0.15 | $0.75 |
 | [Capacitor 47 nanofarad](https://www.gme.cz/v/1486853/hitano-ck-47n-50v-x7r-rm508-10-keramicky-kondenzator) | 6 | GM Electronic | $0.13 | $0.78 |
-| [Green LED 5mm L-53SGC](https://www.gme.cz/v/1491527/kingbright-l-53sgc-led-5mm-zelena) | 2 | GM Electronic | $0.15 | $0.30 |
-| [Photoresistor LDR5516](https://www.gme.cz/v/1495847/ldr5516-fotorezistor) | 1 | GM Electronic | $0.33 | $0.33 |
-| [Jumper cap](https://www.gme.cz/v/1499579/kls-jumper-black-zkratovaci-propojka) | 1 | GM Electronic | $0.10 | $0.10 |
-| [Stranded wire 0.5mm2, pack of 5m](https://www.gme.cz/v/1512382/elektrokabel-cya-1x05-cerveny-h05v-k-izolovany-vodic-lanko) | 5 | GM Electronic | $0.15 | $0.75 |
-| **Parts subtotal** | | | | **$27.73** |
+| [Green LED 5mm L-53SGC](https://www.gme.cz/v/1491527/kingbright-l-53sgc-led-5mm-zelena) | 1 | GM Electronic | $0.15 | $0.15 |
+| [Photoresistor LDR5516](https://www.gme.cz/v/1495847/ldr5516-fotorezistor) | 1 | GM Electronic | $0.32 | $0.32 |
+| [Jumper cap](https://www.gme.cz/v/1499579/kls-jumper-black-zkratovaci-propojka) | 1 | GM Electronic | $0.08 | $0.08 |
+| [Stranded wire 0.5mm2, pack of 5m](https://www.gme.cz/v/1512382/elektrokabel-cya-1x05-cerveny-h05v-k-izolovany-vodic-lanko) | 5 | GM Electronic | $0.16 | $0.80 |
+| **Parts subtotal** | | | | **$27.17** |
 | Shipping (estimate) | | | | $10.00 |
-| **Total** | | | | **$37.73** |
+| **Total** | | | | **$37.17** |
 
 The stylus is intentionally missing from the BOM. You can solder a multimeter probe or similar and it should work just fine.
 The total is over the 30$ budget of tier 1 funding, I will cover the rest out of pocket. 
