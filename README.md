@@ -2,6 +2,8 @@
 
 A small synthesizer played with a stylus or a probe (such as a multimeter one). It has 20 copper pads on the PCB acting as a keyboard, a speaker and a headphone jack. Controlled by an RP2040-Zero featuring an analog vactrol circuit.
 
+![Finished Stylus Synth](images/finished.jpg)
+
 <img width="1788" height="1869" alt="image" src="https://github.com/user-attachments/assets/04ea2737-80d3-41f2-b3a6-b4045d41d5ff" />
 
 <img width="2466" height="1710" alt="image" src="https://github.com/user-attachments/assets/0cff34d1-e5db-4b84-b4c4-d026eaa7899a" />
@@ -20,14 +22,15 @@ A small synthesizer played with a stylus or a probe (such as a multimeter one). 
 
 ## Motivation
 
-Week 3 of Hack Club's Half Life was all about music. I remembered an interesting musical instrument from the 60s, which had small metal pads that would play notes when touched with a stylus (the Stylophone), so I decided to make my own smaller version. I also added a small vactrol circuit to make it sound more natural instead of notes cutting off.
+Week 3 of Hack Club's Half Life was all about music. I remembered an interesting musical instrument from the 60s, which had small metal pads that would play notes when touched with a stylus (the Stylophone), so I decided to make my own smaller version. I also added a small vactrol circuit to make it sound more natural instead of notes cutting off. However, upon building the project, I ran into issues getting it working, so I bypassed it with jumper pins on the PCB.
 
 ## Functionality
 
 - The keyboard has a chain of 21 1 kiloohm resistors between ground and 3.3 volts. Each pad is between two resistors, so it has a different voltage than the rest. The stylus goes into an ADC pin of the RP2040, so it can easily tell all 20 pads apart with just one pin. 
 - The RP2040 produces sound as a fast PWM on the GP0 pin, so there are two low-pass filters (1 kiloohm resistor + 10 nanoFarad capacitor each) that smooth it into a waveform
-- The vactrol circuit is simply a green LED shining on a photoresistor. They are sealed together with black heat-shrink. Together they make a filter that opens when the LED is on, and when the stylus lifts, the LED fades and the photoresistor slowly recovers in the dark. This means the note slowly gets quieter and more dull. If it doesn't work right, there is a jumper to bypass the vactrol circuit. 
+- The vactrol circuit is simply a green LED shining on a photoresistor. They are sealed together with black heat-shrink. Together they make a filter that opens when the LED is on, and when the stylus lifts, the LED fades and the photoresistor slowly recovers in the dark. This means the note slowly gets quieter and more dull. If it doesn't work right, there is a jumper to bypass the vactrol circuit. After running into issues getting it working, I bypassed the Vactrol and added the decay into firmware.
 - A 10 microFarad capacitor removes 1.65V DC from the PWM and two 100 kiloohm resistors make the signal smaller for the amplifier. There is a 10 kiloohm potentiometer for volume.
+- Upon building, the stylus pin was picking up voltage from the DECAY pin, so I had to add two 100k resistors in parallel with R22.
 - The LM386 amp increases the signal 20 times and runs off 5V from the USB. 
 - The headphone jack has a switch inside. Because the speaker goes through said switch, it turns off when the headphones plug in.
 
@@ -99,12 +102,12 @@ The total is over the 30$ budget of tier 1 funding, I will cover the rest out of
 - Solder the ceramic capacitors, the DIP-8 socket, the buttons and pin headers.
 - Solder the electrolytic capacitors (be very careful about the polarity, longer leg goes into +!)
 - Solder the potentiometers and headphone jack on the back edge
-- Solder the RP2040-Zero onto the pin headers. The USB should face the back edge.
+- Solder the RP2040-Zero onto the pin headers. The USB should face the back edge. If your RP2040 already comes with pins, cut off 5 on the short end of it.
 - Put the LM386 amp in the socket matching the silkscreen.
-- For the vactrol, try to bend the LED and photoresistor to make them face each other. Slide heat-shrink over both and shrink it to avoid any light getting in from outside.
+- For the vactrol, try to bend the LED and photoresistor to make them face each other. Slide heat-shrink over both and shrink it to avoid any light getting in from outside. If you get your vactrol working, you'll need to adjust the firmware. Currently, the firmware needs the jumper on 1-2 with the vactrol disabled.
 - Solder two wires from the speaker to the SPEAKER pads.
+- Solder two 100k resistors across R22 in parallel. After some issues, the firmware now expects them there.
 - Solder the stylus wire (your multimeter probe or similar) to the STYLUS pad.
-- Put the jumper on JP1 pin 2 and 3. This turns the vactrol on. If it sounds weird, you can move it to 1-2 and it will be bypassed.
 
 ## Firmware
 
