@@ -1,7 +1,6 @@
 import board
 import analogio
 import digitalio
-import pwmio
 import synthio
 import audiopwmio
 import usb_midi
@@ -11,7 +10,6 @@ import array
 # pins
 stylus = analogio.AnalogIn(board.GP26)
 decay_knob = analogio.AnalogIn(board.GP27)
-led = pwmio.PWMOut(board.GP2, frequency=1000, duty_cycle=0)
 
 btn_oct = digitalio.DigitalInOut(board.GP4)
 btn_oct.direction = digitalio.Direction.INPUT
@@ -78,15 +76,53 @@ wave_idx = 0
 prev_oct = True
 prev_wav = True
 
+# two extra 100k resistors sit on R22 coming out to about 48 kilo ohm pulldown
+PULLDOWN = 47.6
+key_levels = []
+for k in range(1, 21):
+    ladder = k * (21 - k) / 21
+    key_levels.append(65535 * k / 21 * PULLDOWN / (PULLDOWN + ladder))
+
+NO_KEY = 2400
+
+def find_key(raw):
+    if raw < NO_KEY:
+        return 0
+    best = 0
+    for i in range(20):
+        if abs(raw - key_levels[i]) < abs(raw - key_levels[best]):
+            best = i
+    return best + 1
+
 def read_pad():
     raw = stylus.value
-    step = 65535 / 21
-    pad = round(raw / step)
+    pad = find_key(raw)
     # uncomment to debug pad readings:
     # print("raw:", raw, "pad:", pad)
-    if pad < 1 or pad > 20:
-        return 0
     return pad
+
+# the stylus contact is a bit fiddly, so only play note after reading was the same few times in a row
+TOUCH_COUNT = 4
+LIFT_COUNT = 8
+last_read = 0
+same_count = 0
+held_pad = 0
+
+def steady_pad():
+    global last_read, same_count, held_pad
+    now = read_pad()
+    if now == last_read:
+        same_count = same_count + 1
+    else:
+        last_read = now
+        same_count = 1
+    if now == 0:
+        needed = LIFT_COUNT
+    else:
+        needed = TOUCH_COUNT
+    if same_count >= needed:
+        held_pad = now
+    return held_pad
 
 def read_decay():
     raw = decay_knob.value
@@ -95,7 +131,7 @@ def read_decay():
 print("starting...")
 
 while True:
-    pad = read_pad()
+    pad = steady_pad()
 
     # False means pressed for buttons
     oct_now = btn_oct.value
@@ -122,14 +158,12 @@ while True:
         # if we were still fading from the last note, kill it first
         if fading and current_note is not None:
             synth.release(current_note)
-            led.duty_cycle = 0
             fading = False
 
         midi_num = midi_notes[pad - 1] + (octave * 12)
         freq = midi_to_freq(midi_num)
         current_note = synthio.Note(frequency=freq, waveform=waves[wave_idx])
         synth.press(current_note)
-        led.duty_cycle = 65535
         playing = True
         current_pad = pad
         current_midi = midi_num
@@ -153,19 +187,18 @@ while True:
         fade_start = time.monotonic()
         midi_off(current_midi)
 
-    # fade the led down after lifting
+    # fade the volume down after lifting (vactrol is bypassed by jumper)
     if fading:
         decay_time = read_decay()
         elapsed = time.monotonic() - fade_start
         if elapsed >= decay_time:
-            led.duty_cycle = 0
             fading = False
             if current_note is not None:
                 synth.release(current_note)
                 current_note = None
             current_pad = 0
         else:
-            bright = 1.0 - (elapsed / decay_time)
-            led.duty_cycle = int(bright * 65535)
+            level = 1.0 - (elapsed / decay_time)
+            current_note.amplitude = level * level
 
     time.sleep(0.005)
